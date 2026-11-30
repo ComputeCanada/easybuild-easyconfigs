@@ -31,10 +31,18 @@ checksums = [
 extract_sources = True
 
 install_cmd = "\
-mkdir %(builddir)s/instcore/linx64; cd %(builddir)s/instcore/linx64; tar -xf ../linx64.tar.gz;\
+mkdir %(builddir)s/instcore/linx64; cd %(builddir)s/instcore/linx64; tar -xvzf ../linx64.tar.gz;\
 cd %(builddir)s/instcore; mv linx64.tar.gz linx64.tar.gz-orig;\
-patchelf --set-interpreter $EPREFIX/lib64/ld-linux-x86-64.so.2 %(builddir)s/instcore/linx64/instcore;\
-cd %(builddir)s/instcore/linx64; tar czvf ../linx64.tar.gz *; cd %(builddir)s/instcore; mv linx64 linx64-patched;\
+/cvmfs/soft.computecanada.ca/easybuild/bin/setrpaths.sh --path %(builddir)s/instcore;\
+cd %(builddir)s/instcore/linx64; tar -cvzf ../linx64.tar.gz *; cd %(builddir)s/instcore; mv linx64 linx64-patched;\
+mkdir %(builddir)s/clclient/LINX64; cd %(builddir)s/clclient/LINX64; tar -xvzf ../LINX64.TGZ;\
+cd %(builddir)s/clclient; mv LINX64.TGZ LINX64.TGZ-orig;\
+/cvmfs/soft.computecanada.ca/easybuild/bin/setrpaths.sh --path %(builddir)s/clclient;\
+cd %(builddir)s/clclient/LINX64; tar -cvzf ../LINX64.TGZ *; cd %(builddir)s/clclient; mv LINX64 LINX64-patched;\
+mkdir %(builddir)s/cpythnew/LINX64; cd %(builddir)s/cpythnew/LINX64; tar -xvzf ../LINX64.TGZ;\
+cd %(builddir)s/cpythnew; mv LINX64.TGZ LINX64.TGZ-orig;\
+/cvmfs/soft.computecanada.ca/easybuild/bin/setrpaths.sh --path %(builddir)s/cpythnew;\
+cd %(builddir)s/cpythnew/LINX64; tar -cvzf ../LINX64.TGZ *; cd %(builddir)s/cpythnew; mv LINX64 LINX64-patched;\
 cd %(builddir)s; pwd; ls -l | sort -r; ./INSTALL -silent -install_dir %(installdir)s -nochecks";
 
 postinstallcmds = [
