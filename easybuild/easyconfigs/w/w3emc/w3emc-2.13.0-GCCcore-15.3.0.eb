@@ -21,7 +21,7 @@ builddependencies = [
 ]
 
 dependencies = [
-    ('BACIO', '2.6.0'),
+    ('bacio', '2.6.0'),
     ('bufr', '12.3.0'),
 ]
 
