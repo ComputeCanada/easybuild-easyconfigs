@@ -1,0 +1,91 @@
+easyblock = 'CMakeMake'
+
+name = 'ecCodes'
+version = '2.50.2'
+
+homepage = 'https://software.ecmwf.int/wiki/display/ECC/ecCodes+Home'
+description = """ecCodes is a package developed by ECMWF which provides an application programming interface and
+ a set of tools for decoding and encoding messages in the following formats: WMO FM-92 GRIB edition 1 and edition 2,
+ WMO FM-94 BUFR edition 3 and edition 4, WMO GTS abbreviated header (only decoding)."""
+
+toolchain = {'name': 'GCC', 'version': '15.3.0'}
+
+source_urls = ['https://github.com/ecmwf/eccodes/archive/refs/tags/']
+sources = [{'download_filename': '%(version)s.tar.gz', 'filename': '%(namelower)s-%(version)s.tar.gz'}]
+checksums = ['5e95d3d55b09a6a79d3e85437984a5d658adbdd94f47ba9fe046db9a39869849']
+
+builddependencies = [
+    ('CMake', '4.4.2'),
+    ('ecBuild', '3.16.0'),
+    ('SciPy-Stack', '2026b'),
+]
+dependencies = [
+    ('netCDF', '4.10.1'),
+    ('JasPer', '4.2.9'),
+    ('libjpeg-turbo', '3.1.4.1'),
+    ('libpng', '1.6.56'),
+    ('zlib', '2.3.3'),
+    ('libaec', '1.1.7'),
+]
+
+multi_deps = {'Python': ['3.14', '3.15']}
+multi_deps_extensions_only = True
+
+exts_defaultclass = 'PythonPackage'
+exts_default_options = {
+        'source_urls': ['https://pypi.python.org/packages/source/%(nameletter)s/%(name)s'],
+        'sanity_pip_check': False,
+}
+
+exts_list = [
+    ('hatch-fancy-pypi-readme', '25.1.0', {
+        'checksums': ['9c58ed3dff90d51f43414ce37009ad1d5b0f08ffc9fc216998a06380f01c0045'],
+    }),
+    ('attrs', '26.1.0', {
+        'modulename': 'attr',
+        'checksums': ['d03ceb89cb322a8fd706d4fb91940737b6642aa36998fe130a9bc96c985eff32'],
+    }),
+    ('cffi', '2.1.1', {
+        'checksums': ['dd31f52ea1086513bb9df30f8fcee9b8918323ae067a3d5b78bc826a000712be'],
+    }),
+    ('findlibs', '0.1.5', {
+        'checksums': ['68bc98d26cbd73ea2a20ee11920f60d8ad29c504e2ce82191aafd8ef734cb865'],
+    }),
+    ('pycparser', '3.12', {
+        'checksums': ['f03387877eab82ce01bbdfd0ba7252ee55a90b1c708d5129e2ce915475cf1db6'],
+    }),
+    ('eccodes', '2.50.1', {
+        'buildopts': '#',
+        'check_ldshared': False,
+        'modulename': 'eccodes',
+        'preconfigopts': '#',
+        'runtest': False,
+        'checksums': ['e8e2172e95b60f395adb92fa608db693d47938370d4c870a3eebc0a740237296'],
+    }),
+    ('cfgrib', '0.9.15.1', {
+        'buildopts': '#',
+        'check_ldshared': False,
+        'modulename': 'cfgrib',
+        'preconfigopts': '#',
+        'runtest': False,
+        'checksums': ['d959d8b97e55a63646fa86686b297905ff7f2918a91e3a11d6292dab09598e4d'],
+    }),
+]
+
+exts_filter = ("module load scipy-stack; python -c 'import %(ext_name)s'", '')
+
+configopts = "-DENABLE_NETCDF=ON -DENABLE_PNG=ON -DENABLE_PYTHON=OFF -DENABLE_JPG=ON "
+configopts += "-DENABLE_JPG_LIBJASPER=ON -DENABLE_ECCODES_THREADS=ON"
+configopts += " -DECCODES_INSTALL_EXTRA_TOOLS=ON"
+
+sanity_check_paths = {
+    'files': ['bin/bufr_compare', 'bin/bufr_copy', 'bin/bufr_dump', 'bin/bufr_filter', 'bin/bufr_get', 'bin/bufr_ls',
+              'bin/grib_compare', 'bin/grib_copy', 'bin/grib_dump', 'bin/grib_filter', 'bin/grib_get', 'bin/grib_ls',
+              'bin/gts_compare', 'bin/gts_copy', 'bin/gts_dump', 'bin/gts_filter', 'bin/gts_get', 'bin/gts_ls',
+              'bin/metar_compare', 'bin/metar_copy', 'bin/metar_dump', 'bin/metar_filter', 'bin/metar_get',
+              'bin/metar_ls', 'bin/codes_count', 'bin/codes_info', 'bin/codes_split_file',
+              'lib/libeccodes_f90.%s' % SHLIB_EXT, 'lib/libeccodes.%s' % SHLIB_EXT],
+    'dirs': ['include'],
+}
+
+moduleclass = 'tools'
