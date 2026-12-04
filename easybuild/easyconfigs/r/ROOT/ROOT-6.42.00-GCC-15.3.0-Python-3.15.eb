@@ -1,0 +1,58 @@
+name = 'ROOT'
+version = '6.42.00'
+versionsuffix = '-Python-%(pyver)s'
+
+homepage = 'https://root.cern.ch/'
+description = """The ROOT system provides a set of OO frameworks with all the functionality
+    needed to handle and analyze large amounts of data in a very efficient way."""
+
+toolchain = {'name': 'GCC', 'version': '15.3.0'}
+toolchainopts = {'pic': True, 'cstd': 'c++17'}
+
+source_urls = ['https://%(namelower)s.cern.ch/download/']
+sources = ['%(namelower)s_v%(version)s.source.tar.gz']
+checksums = ['9649ad16d5773bd05199eb5e3cca1580847a30c959e3e68c3717b471c154c4b2']
+
+builddependencies = [
+    ('pkg-config', '0.29.2'),
+    ('CMake', '4.4.2'),
+]
+dependencies = [
+    ('GSL', '2.8'),
+    ('libxml2', '2.9.9'),
+    ('PCRE', '8.43'),
+    ('CFITSIO', '4.7.0'),
+    ('freetype', '2.10.1'),
+    ('Python', '3.15'),
+    ('SciPy-Stack', '2026b'),
+    ('zlib', '1.2.11'),
+    ('X11', '20190717'),
+    ('Mesa', '19.1.7'),
+    ('libGLU', '9.0.1'),
+    ('glew', '2.2.0'),
+    ('GL2PS', '1.4.0'),
+    ('FFTW', '3.3.11'),
+    ('XZ', '5.2.4'),
+    ('libpng', '1.6.37'),
+    ('tbb', '2022.3.0'),
+]
+
+# NOTE: Ensure that each configopts string begins with a blank
+# disable some components
+configopts = " -Dxrootd=OFF -Dmysql=OFF -Dkrb5=OFF -Dodbc=OFF -Doracle=OFF -Dpgsql=OFF -Dqt=OFF"
+
+# make sure some components are enabled
+configopts += " -Dpcre=ON -Dzlib=ON -Dpyroot=ON"
+configopts += " -Dunuran=ON -Dexplicitlink=ON -Droofit=ON"
+configopts += " -Dbuiltin_vdt=ON -Dbuiltin_unuran=ON -Dbuiltin_ftgl=ON -Dbuiltin_civetweb=ON"
+
+# use newer external tbb due to compilation problems with bundled version
+configopts += " -Dbuiltin_tbb=OFF"
+
+# Add component-specific settings based on dependencies
+configopts += ' -Dfftw3=ON -Dgsl=ON -DOpenGL_GL_PREFERENCE=GLVND'
+
+# Set C++ standard to C++17 for better stability
+configopts += ' -DCMAKE_CXX_STANDARD=17'
+
+moduleclass = 'data'
