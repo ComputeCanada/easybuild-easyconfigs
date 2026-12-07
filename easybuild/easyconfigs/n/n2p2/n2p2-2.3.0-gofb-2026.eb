@@ -1,0 +1,42 @@
+easyblock = 'MakeCp'
+
+name = 'n2p2'
+version = '2.3.0'
+
+homepage = 'https://compphysvienna.github.io/n2p2/'
+description = """A neural network potential package: high-dimensional neural network potentials in computational physics and chemistry."""
+
+toolchain = {'name': 'gofb', 'version': '2026'}
+toolchainopts = {'pic': True}
+
+source_urls = ['https://github.com/CompPhysVienna/%(name)s/archive/refs/tags']
+sources = ['v%(version)s.tar.gz']
+patches = ['%(name)s-2.3.0_support-pip.patch']
+checksums = [
+    {'v2.3.0.tar.gz': '1cc724ef30dd989008516c5cb9567992974b1b63cd3ab453275b1c512f1495ca'},
+    {'n2p2-2.3.0_support-pip.patch': 'f819c8bfa3c57103532eeba7429b115ae8c8d9b6042d234cc622b3d3322ed566'},
+]
+
+builddependencies = [('Cython', '3.3.0')]
+multi_deps = {'Python': ['3.14', '3.15']}
+
+dependencies = [
+    ('Eigen', '5.0.1'),
+    ('GSL', '2.8'),
+]
+
+buildopts = '-C src MFLAGS=-s PROJECT_CC="$CXX" PROJECT_CFLAGS="$CFLAGS" PROJECT_LDFLAGS_BLAS="$LIBBLAS -lgsl -lgslcblas" MODE=shared'
+buildopts += ' && pip install src/pynnp --prefix=%(start_dir)s --verbose --no-build-isolation'
+
+files_to_copy = ["bin", "include", "lib"]
+
+sanity_check_paths = {
+    'files': ['bin/nnp-train'],
+    'dirs': [],
+}
+
+modextrapaths = {
+    'EBPYTHONPREFIXES': [''],
+}
+
+moduleclass = 'phys'
