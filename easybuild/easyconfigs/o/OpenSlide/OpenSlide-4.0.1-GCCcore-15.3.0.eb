@@ -1,0 +1,24 @@
+easyblock = 'MesonNinja'
+
+name = 'OpenSlide'
+version = '4.0.1'
+
+homepage = "https://github.com/openslide/openslide"
+description = """C library for reading virtual slide images"""
+
+toolchain = {'name': 'GCCcore', 'version': '15.3.0'}
+
+source_urls = ['https://github.com/openslide/openslide/releases/download/v%(version)s']
+sources = [SOURCELOWER_TAR_XZ]
+checksums = ['df82f6b264f98d11eeb80d85bbb10c7935fcd69c7abae1d610ce49b9a0437faf']
+
+builddependencies = [
+    ('python-build-bundle', '2026b'),
+]
+
+sanity_check_paths = {
+    'files': ['lib/libopenslide.so', 'include/openslide/openslide.h'],
+    'dirs': ['bin', 'lib', 'include'],
+}
+
+moduleclass = 'lib'
