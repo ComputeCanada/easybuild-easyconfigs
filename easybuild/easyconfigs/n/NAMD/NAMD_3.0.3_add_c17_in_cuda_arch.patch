@@ -1,0 +1,13 @@
+# diff -ru NAMD_3.0.3_Source.orig/arch/Linux-x86_64.cuda NAMD_3.0.3_Source/arch/Linux-x86_64.cuda > NAMD_3.0.3_add_c17_in_cuda_arch.patch
+# replace c++11 with c++17 in main cuda arch file
+--- NAMD_3.0.3_Source.orig/arch/Linux-x86_64.cuda	2026-12-07 19:59:59.336722550 +0000
++++ NAMD_3.0.3_Source/arch/Linux-x86_64.cuda	2026-12-11 18:36:34.242821711 +0000
+@@ -3,7 +3,7 @@
+ 
+ CUBDIR=.rootdir/cub
+ CUBINCL=-I$(CUBDIR)
+-CUDA_COMPILER_FLAGS = -m64 -std=c++11
++CUDA_COMPILER_FLAGS = -m64 -std=c++17
+ CUDA_COMPILER_FLAGS += -DCUB_IGNORE_DEPRECATED_CPP_DIALECT
+ CUDA_COMPILER_FLAGS += -DTHRUST_IGNORE_DEPRECATED_CPP_DIALECT
+ ifneq ($(NVHPCSDK_DIR),)
