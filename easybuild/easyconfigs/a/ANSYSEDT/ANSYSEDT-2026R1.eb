@@ -94,13 +94,22 @@ postinstallcmds = [
     sed -i \"s|[[:space:]]/lib[[:space:]]| |g\" \"$a\"; \
     sed -i \"s|[[:space:]]/usr/lib[[:space:]]| |g\" \"$a\"; \
     sed -i \"s|[[:space:]]/usr/lib64[[:space:]]| |g\" \"$a\"; \
-    sed -i \"s|\`glxinfo|\`LD_LIBRARY_PATH=/usr/lib64/nvidia glxinfo|g\" \"$a\"; \
-    sed -i \"s|X11_LIB_DIR=/usr.*|X11_LIB_DIR=/usr/X11R6/bin|g\" \"$a\"; \
-    sed -i \"s|X11_LIB_DIR=\`echo.*|X11_LIB_DIR=/usr/X11R6/bin|g\" \"$a\"; \
-    sed -i \"s|OGL_LIB_DIR=\\\"\$d\\\"|OGL_LIB_DIR=/usr/X11R6/bin|g\" \"$a\"; \
+    sed -i \"s|GLXINFO_AMD_COUNT=.*|GLXINFO_AMD_COUNT=0|g\" \"$a\"; \
+    sed -i \"s|AMD_DIRS=\\\"/opt.*|AMD_DIRS=\\\"/opt/amdgpu/lib64\\\"|g\" \"$a\"; \
+    sed -i \"s|GLXINFO_NVIDIA_COUNT=.*|GLXINFO_NVIDIA_COUNT=\`LD_LIBRARY_PATH=/usr/lib64/nvidia \
+               eglinfo 2>/dev/null | grep EGL_NV_device_cuda | wc -l\`|g\" \"$a\"; \
+    sed -i \"s|X11_LIB_DIR=/usr.*|X11_LIB_DIR=$EPREFIX/usr/lib64|g\" \"$a\"; \
+    sed -i \"s|X11_LIB_DIR=\`echo.*|X11_LIB_DIR=$EPREFIX/usr/lib64|g\" \"$a\"; \
+    sed -i \"s|OGL_LIB_DIR=\\\"\$d\\\"|OGL_LIB_DIR=$EPREFIX/usr/lib64|g\" \"$a\"; \
+    sed -i \"s|LLPVariantRHEL=/usr.*|LLPVariantRHEL=$EPREFIX/usr/lib64|g\" \"$a\"; \
     sed -i \"s|LD_PRELOAD=\\\"\${SysLibStdCpp|# LD_PRELOAD=\\\"\${SysLibStdCpp|g\" \"$a\"; done",
+  "sed -i \"s|^\([[:space:]]*\)\\\"\${_ConfigureSoftwareScript}\\\"|\
+    \\1. \\\"\${_ConfigureSoftwareScript}\\\"|\" %(installdir)s/v261/AnsysEM/.setup_runtime",
+  "sed -i \"s|^\([[:space:]]*\)\\\"\${AnsExecDir}/ConfigureDesktopEntries.bash\\\"|\
+    \\1. \\\"\${AnsExecDir}/ConfigureDesktopEntries.bash\\\"|\" %(installdir)s/v261/AnsysEM/ConfigureSoftware.bash",
+  "sed -i \"s|exit \\\"\${retval}\\\"|\#exit \\\"\${retval}\\\"|\" %(installdir)s/v261/AnsysEM/ConfigureSoftware.bash",
   "cd %(installdir)s/v261/AnsysEM/defer; mkdir avoid; mv libX* avoid; cd ..; \
-   mv rpm rpm-avoid; ln -s /cvmfs/soft.computecanada.ca/custom/bin/rpm rpm;",
+    mv rpm rpm-avoid; ln -s /cvmfs/soft.computecanada.ca/custom/bin/rpm rpm;",
 ]
 
 modextravars = {
