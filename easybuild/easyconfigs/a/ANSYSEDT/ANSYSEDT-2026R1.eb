@@ -110,6 +110,7 @@ postinstallcmds = [
   "sed -i \"s|exit \\\"\${retval}\\\"|\#exit \\\"\${retval}\\\"|\" %(installdir)s/v261/AnsysEM/ConfigureSoftware.bash",
   "cd %(installdir)s/v261/AnsysEM/defer; mkdir avoid; mv libX* avoid; cd ..; \
     mv rpm rpm-avoid; ln -s /cvmfs/soft.computecanada.ca/custom/bin/rpm rpm;",
+  "ln -s $EBROOTGENTOO/lib64/libX11.so %(installdir)s/v261/AnsysEM/libX11.so",
 ]
 
 modextravars = {
