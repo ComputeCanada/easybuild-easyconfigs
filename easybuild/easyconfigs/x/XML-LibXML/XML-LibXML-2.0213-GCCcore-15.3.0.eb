@@ -1,0 +1,55 @@
+easyblock = 'PerlBundle'
+
+name = 'XML-LibXML'
+version = '2.0213'
+
+homepage = 'https://metacpan.org/pod/distribution/XML-LibXML/LibXML.pod'
+description = "Perl binding for libxml2"
+
+toolchain = {'name': 'GCCcore', 'version': '15.3.0'}
+
+builddependencies = [
+    ('binutils', '2.46.1'),
+    ('pkgconf', '2.5.1'),
+]
+
+dependencies = [
+    ('Perl', '5.44.0'),
+    ('libxml2', '2.15.1'),
+]
+
+# Extensions list updated at 2026-06-19
+exts_list = [
+    ('File::chdir', '0.1011', {
+        'source_tmpl': 'File-chdir-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/D/DA/DAGOLDEN'],
+        'checksums': ['31ebf912df48d5d681def74b9880d78b1f3aca4351a0ed1fe3570b8e03af6c79'],
+    }),
+    ('FFI::CheckLib', '0.31', {
+        'source_tmpl': 'FFI-CheckLib-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/P/PL/PLICEASE'],
+        'checksums': ['04d885fc377d44896e5ea1c4ec310f979bb04f2f18658a7e7a4d509f7e80bb80'],
+    }),
+    ('Alien::Base', '2.88', {
+        'source_tmpl': 'Alien-Build-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/P/PL/PLICEASE/'],
+        'checksums': ['c14346bace2b50cae62f1ee70a907f4c7383fabf90b034272ee52a5b1345fbba'],
+    }),
+    ('Alien::Build::Plugin::Download::GitLab', '0.01', {
+        'source_tmpl': 'Alien-Build-Plugin-Download-GitLab-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/P/PL/PLICEASE'],
+        'checksums': ['c1f089c8ea152a789909d48a83dbfcf2626f773daf30431c8622582b26aba902'],
+    }),
+    ('Alien::Libxml2', '0.20', {
+        'source_tmpl': 'Alien-Libxml2-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/P/PL/PLICEASE'],
+        'checksums': ['56aae7b339bbeb02f77c5801f57a821be5791b51f43bf7f9062bb3bfa444c328'],
+    }),
+    ('XML::LibXML', version, {
+        'source_tmpl': 'XML-LibXML-%(version)s.tar.gz',
+        'source_urls': ['https://cpan.metacpan.org/authors/id/T/TO/TODDR/'],
+        'checksums': ['2af21c5d61ac34ea26a5fabf15ba5a5841e648f7189db3e33b6f28b5489802ab'],
+    }),
+]
+
+moduleclass = 'data'

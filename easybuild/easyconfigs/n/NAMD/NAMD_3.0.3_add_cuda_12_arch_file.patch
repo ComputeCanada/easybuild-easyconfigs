@@ -1,0 +1,25 @@
+# diff -Nru  NAMD_3.0.3_Source.orig/arch/Linux-x86_64.cuda12 NAMD_3.0.3_Source/arch/Linux-x86_64.cuda12 > NAMD_3.0.3_add_cuda_12_arch_file.patch
+# create new file to handle cuda12 correctly
+# added December 7, 2026 by Pawel Pomorski (SHARCNET)
+--- NAMD_3.0.3_Source.orig/arch/Linux-x86_64.cuda12	1970-01-01 00:00:00.000000000 +0000
++++ NAMD_3.0.3_Source/arch/Linux-x86_64.cuda12	2026-12-07 20:03:55.210508879 +0000
+@@ -0,0 +1,19 @@
++# add build definitions for CUDA 12
++
++# set directory default for TCB file system, override by user config
++CUDADIR=/usr/local/cuda-12
++
++# CUDA 13 has deprecated compute capability below 7.5
++# limit CUDADLINKOPTS to architectures available in libcufft_static 80+
++
++CUDADLINKOPTS = \
++  -gencode arch=compute_80,code=sm_80 \
++  -gencode arch=compute_90,code=sm_90 \
++  -gencode arch=compute_100,code=sm_100 \
++  -gencode arch=compute_120,code=[sm_120,compute_120]
++
++CUDAGENCODE = \
++  -gencode arch=compute_80,code=sm_80 \
++  -gencode arch=compute_90,code=sm_90 \
++  -gencode arch=compute_100,code=sm_100 \
++  -gencode arch=compute_120,code=[sm_120,compute_120]

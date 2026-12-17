@@ -61,5 +61,10 @@ exts_filter = ("python -c 'import %(ext_name)s'", '')
 postinstallcmds = [
     "/cvmfs/soft.computecanada.ca/easybuild/bin/setrpaths --path %(installdir)s/lib/openbabel --any_interpreter --add_path %(installdir)s/lib",
 ]
+postinstallcmds += [
+    """mkdir -p %%(installdir)s/lib/python%s/site-packages/%%(namelower)s_wheel-%%(version)s.dist-info && echo -e 'Metadata-Version: 2.6
+Name: %%(namelower)s-wheel
+Version: %%(version)s' > %%(installdir)s/lib/python%s/site-packages/%%(namelower)s_wheel-%%(version)s.dist-info/METADATA""" %
+    (v, v) for v in multi_deps['Python']]
 
 moduleclass = 'chem'

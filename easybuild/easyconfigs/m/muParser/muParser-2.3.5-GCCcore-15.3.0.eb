@@ -1,30 +1,31 @@
 easyblock = 'CMakeMake'
 
 name = 'muParser'
-version = '2.3.4'
+version = '2.3.5'
 
-homepage = 'http://beltoforion.de/article.php?a=muparser'
-
+homepage = 'https://beltoforion.de/article.php?a=muparser'
 description = """
  muParser is an extensible high performance math expression parser library
  written in C++. It works by transforming a mathematical expression into
  bytecode and precalculating constant parts of the expression.
 """
 
-toolchain = {'name': 'GCCcore', 'version': '12.3.0'}
+toolchain = {'name': 'GCCcore', 'version': '15.3.0'}
 toolchainopts = {'pic': True}
 
 source_urls = ['https://github.com/beltoforion/muparser/archive/']
 sources = ['v%(version)s.tar.gz']
-checksums = ['0c3fa54a3ebf36dda0ed3e7cd5451c964afbb15102bdbcba08aafb359a290121']
+checksums = ['20b43cc68c655665db83711906f01b20c51909368973116dfc8d7b3c4ddb5dd4']
 
 builddependencies = [
-    ('binutils', '2.41'),
-    ('CMake', '3.27.7'),
+    ('CMake', '4.4.2'),
 ]
 
+build_shared_libs = True
+configopts = "-DENABLE_SAMPLES=OFF "
+
 sanity_check_paths = {
-    'files': ['include/muParser.h', 'lib/libmuparser.%s' % SHLIB_EXT],
+    'files': ['include/%(name)s.h', 'lib/libmuparser.%s' % SHLIB_EXT],
     'dirs': [],
 }
 

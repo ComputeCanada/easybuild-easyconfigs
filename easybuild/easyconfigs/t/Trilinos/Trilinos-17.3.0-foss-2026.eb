@@ -1,0 +1,58 @@
+name = 'Trilinos'
+version = "17.3.0"
+
+homepage = 'https://trilinos.org'
+description = """The Trilinos Project is an effort to develop algorithms and enabling technologies
+ within an object-oriented software framework for the solution of large-scale, complex multi-physics
+ engineering and scientific problems. A unique design feature of Trilinos is its focus on packages."""
+
+toolchain = {'name': 'foss', 'version': '2026'}
+toolchainopts = {'usempi': True, 'pic': True, 'strict': True}
+
+source_urls = [
+    'https://github.com/trilinos/Trilinos/archive'
+]
+sources = ['%%(namelower)s-release-%s.tar.gz' % '-'.join(version.split('.'))]
+checksums = ['8094740da60bf75b675ad556ed00e337c8547be0dc9603893c4894f4abf0396b']
+
+multi_deps_load_default = False
+multi_deps = {"Python": ["3.14", "3.15"]}
+
+builddependencies = [
+    ('Boost', '1.92.0'),
+    ('netCDF', '4.10.1', '-mpi'),
+    ('SCOTCH', '7.0.18'),
+    ('SuiteSparse', '7.14.1'),
+    ('METIS', '5.1.0'),
+    ('MATIO', '1.5.28'),
+    ('SWIG', '4.4.1'),
+    ('CMake', '4.4.2'),
+    ('googletest', '1.17.0'),
+]
+
+openmp = False
+build_shared_libs = True
+
+preconfigopts  = "unset EBPYTHONPREFIXES ; "
+preconfigopts += "pyver=$(python -c 'import sys; print(\"python%s.%s\"%sys.version_info[:2])') ; "
+preconfigopts += "pip install numpy --prefix=%(installdir)s ; "
+preconfigopts += "export PYTHONPATH=$PYTHONPATH:%(installdir)s/lib/$pyver/site-packages ; "
+preconfigopts += "export CPATH=$CPATH:%(installdir)s/lib/$pyver/site-packages/numpy/core/include ; "
+
+configopts = '-DTrilinos_ENABLE_EXPLICIT_INSTANTIATION=ON '
+configopts += '-DKokkos_ENABLE_AGGRESSIVE_VECTORIZATION=ON '
+configopts += '-DTPL_SCALAPACK_LIBRARIES="-lscalapack" '
+# This seems to be needed so the correct compilers are being picked up as otherwise
+# /usr/bin/mpicc will be used
+configopts += '-DMPI_C_COMPILER=$(which mpicc) -DMPI_Fortran_COMPILER=$(which mpif90) '
+configopts += '-DMPI_EXEC=$(which mpiexec) -DMPI_CXX_COMPILER=$(which mpic++) '
+configopts += '-DNetCDF_NEEDS_HDF5=ON '
+configopts += '-DKokkosKernels_ENABLE_TESTS=OFF '
+preinstallopts = preconfigopts
+
+# too parallel is too slow because of memory requirements (results in swapping), and may cause build/tests to fail
+# building with 20 cores seems to require about 100GB of memory (peak usage)
+
+maxparallel = 10 
+
+moduleclass = 'numlib'

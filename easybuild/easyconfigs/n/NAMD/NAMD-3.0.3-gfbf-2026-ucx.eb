@@ -1,0 +1,32 @@
+name = 'NAMD'
+version = '3.0.3'
+versionsuffix = '-ucx'
+
+homepage = 'http://www.ks.uiuc.edu/Research/namd/'
+description = """NAMD is a parallel molecular dynamics code designed for high-performance simulation of
+ large biomolecular systems."""
+
+toolchain = {'name': 'gfbf', 'version': '2026'}
+toolchainopts = {'opt': True,'pic': True}
+
+sources = ['NAMD_%(version)s_Source.tar.gz']
+checksums = [ '374537dd2c724116cbf45e3f72438f236012fd2664cb43e84de08c7fb9267424']
+
+dependencies = [
+    ('UCX', '1.22.0'),
+]
+
+# /bin/csh is required by 'config' script
+osdependencies = ['tcsh']
+charm_arch = "ucx-linux-x86_64 slurmpmi2"
+charm_opts = "--incdir=$EBROOTGENTOO/include/slurm --libdir=$EBROOTGENTOO/lib64 --with-production"
+
+
+runtest=False
+
+moduleclass = 'chem'
+modaltsoftname = "namd-ucx"
+
+modluafooter = """
+family("namd")
+"""

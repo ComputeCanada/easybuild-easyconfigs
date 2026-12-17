@@ -21,7 +21,7 @@ source_urls = ['https://github.com/smithlabcode/%(name)s/releases/download/v%(ve
 sources = [SOURCE_TAR_GZ]
 checksums = ['56fc62ef1d41cdafa30c98d6cfbcb3707a125921618a1808075eaafb29d22edf']
 
-dependencies = [
+builddependencies = [
     ('GSL', '2.7'),
     ('HTSlib', '1.19', '', SYSTEM),
 ]
