@@ -1,0 +1,45 @@
+easyblock = 'MakeCp'
+
+name = 'jbigkit'
+version = '2.2'
+
+homepage = 'https://www.cl.cam.ac.uk/~mgk25/jbigkit/'
+description = """JBIG-KIT is a software implementation of the JBIG1 data
+ compression standard (ITU-T T.82), which was designed for bi-level image
+ data, such as scanned documents."""
+
+toolchain = {'name': 'GCCcore', 'version': '15.3.0'}
+toolchainopts = {'pic': True}
+
+source_urls = ['https://www.cl.cam.ac.uk/~mgk25/jbigkit/download']
+sources = [SOURCE_TAR_GZ]
+patches = [
+    '%(name)s-%(version)s_shlib.patch',
+]
+checksums = [
+    {'jbigkit-2.2.tar.gz': '3302109c93b7befbffa3cfe8bceb4355f19dea0ee7dcb5f33710b1648bf6645c'},
+    {'jbigkit-2.2_shlib.patch': '4e6b53029236384709b37b472b373b38e2c8c94b3ab1118518179c3859ece89d'},
+]
+
+builddependencies = [
+    ('binutils', '2.46.1'),
+    ('pkgconf', '2.5.1'),
+]
+
+buildopts = 'CC="$CC" CFLAGS="$CFLAGS" LDFLAGS="-L../libjbig $LDFLAGS"'
+
+files_to_copy = [
+    ([f'libjbig/libjbig{x}.{y}' for x in ['85', ''] for y in ['a', SHLIB_EXT, SHLIB_EXT + '.0']], 'lib'),
+    (['libjbig/jbig85.h', 'libjbig/jbig.h', 'libjbig/jbig_ar.h'], 'include'),
+    (['pbmtools/pbmtojbg', 'pbmtools/jbgtopbm'], 'bin'),
+]
+
+sanity_check_paths = {
+    'files': ['lib/libjbig85.a', 'lib/libjbig.a',
+              'bin/pbmtojbg', 'bin/jbgtopbm',
+              'include/jbig.h', 'include/jbig_ar.h',
+              ],
+    'dirs': ['bin', 'include', 'lib']
+}
+
+moduleclass = 'vis'
