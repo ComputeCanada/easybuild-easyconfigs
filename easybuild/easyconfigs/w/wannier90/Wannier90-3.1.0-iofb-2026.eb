@@ -1,0 +1,32 @@
+easyblock = 'ConfigureMake'
+
+name = 'wannier90'
+version = '3.1.0'
+
+homepage = 'http://www.wannier.org/'
+description = "The Maximally-Localised Generalised Wannier Functions  calculates the counterpart of localized molecular orbitals for crystalline systems from the wavefuction."
+
+toolchain = {'name': 'iofb', 'version': '2026'}
+toolchainopts = {'openmp': False}
+
+source_urls = ['https://github.com/wannier-developers/%(name)s/archive/']
+sources = ['v%(version)s.tar.gz']
+checksums = [
+    'e42d6b211297d7dc2a372b003e173805',
+]  # v3.1.0.tar.gz,
+
+prebuildopts = "cp config/make.inc.ifort ./make.inc && "
+buildopts = ['F90=ifx MPIF90=mpifort LIBS="-lflexiblas_intel -lpthread" all']
+
+installopts = ['PREFIX=%(installdir)s install']
+
+parallel = 1
+
+skipsteps = ['configure']
+
+sanity_check_paths = {
+    'files': ['bin/%(name)s.x', 'bin/postw90.x', 'bin/w90chk2chk.x', 'bin/w90spn2spn.x', 'lib/libwannier.a'],
+    'dirs': [],
+}
+
+moduleclass = 'chem'
